@@ -11,6 +11,6 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "viaissue": "file:viaissue-test.tgz"
+    "viaissue": "file:viaissue-notify-e2e.tgz"
   }
 }
