@@ -9,9 +9,13 @@ on:
   issue_comment:
     types:
       - created
-  pull_request_target:
-    types:
-      - closed
+  push:
+    branches:
+      - "**"
+    paths:
+      - .github/viaissue/receipts/*.json
+  schedule:
+    - cron: 23,53 * * * *
   workflow_dispatch:
     inputs:
       issue:
@@ -25,19 +29,40 @@ jobs:
       format('refs/heads/{0}', github.event.repository.default_branch)) &&
       (github.event_name != 'issue_comment' || (!github.event.issue.pull_request
       && startsWith(github.event.comment.body, '/viaissue approve '))) &&
-      (github.event_name != 'pull_request_target' ||
-      (github.event.pull_request.merged &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      startsWith(github.event.pull_request.head.ref, 'viaissue/issue-')))
+      (github.event_name != 'push' && github.event_name != 'schedule')
     runs-on: ubuntu-latest
     concurrency:
       group: viaissue-${{ github.event.inputs.issue || github.event.issue.number ||
-        github.event.pull_request.head.ref || 'reconcile-all' }}
+        'reconcile-all' }}
       cancel-in-progress: false
     permissions:
       contents: write
       issues: write
       pull-requests: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.repository.default_branch || github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: ./node_modules/.bin/viaissue github run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+  finalize:
+    if: github.event_name == 'schedule' || (github.event_name == 'push' &&
+      github.ref == format('refs/heads/{0}',
+      github.event.repository.default_branch))
+    runs-on: ubuntu-latest
+    concurrency:
+      group: viaissue-reconcile-all
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
