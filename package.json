@@ -1,0 +1,16 @@
+{
+  "name": "sandbox",
+  "version": "1.0.0",
+  "description": "This collection stores series, chapters and sections in a single JSON file. The schema and config expose three separate Issue Forms without changing how the content is stored.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "viaissue": "file:viaissue-test.tgz"
+  }
+}
