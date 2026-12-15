@@ -1,0 +1,15 @@
+{
+  "issue": 1,
+  "approval": "efd0b868a8e8a905ba8ca8a52aaad2421649c6f875b980c3b4e14158ee6f7807",
+  "base": "e5a8f8cd157d1dc0dc62c798e2cc5fd89752750b",
+  "files": [
+    {
+      "file": "data/books.json",
+      "dataHash": "645ddba848629c76df67a08341f4e56baa1a4bae925e509c331e33191b0416cc"
+    },
+    {
+      "file": "data/resources.json",
+      "dataHash": "f377bd7fae68be016d3faefc870275b6e7167aa182877256bd3baac26b00f06a"
+    }
+  ]
+}

@@ -1,1 +1,6 @@
-[{ "id": "orientation", "label": "Engineering orientation" }]
+[
+  {
+    "id": "orientation",
+    "label": "Team orientation"
+  }
+]

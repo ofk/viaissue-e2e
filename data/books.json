@@ -7,7 +7,11 @@
         "id": "intro",
         "title": "Introduction",
         "sections": [
-          { "id": "welcome", "title": "Welcome", "body": "Start here." },
+          {
+            "id": "welcome",
+            "title": "Welcome",
+            "body": "Start with the team handbook and orientation."
+          },
           {
             "id": "reading",
             "title": "Reading guide",
