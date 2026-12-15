@@ -9,6 +9,9 @@ on:
   issue_comment:
     types:
       - created
+  pull_request_target:
+    types:
+      - closed
   workflow_dispatch:
     inputs:
       issue:
@@ -34,6 +37,7 @@ jobs:
     permissions:
       contents: write
       issues: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:

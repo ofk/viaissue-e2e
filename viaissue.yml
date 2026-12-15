@@ -9,7 +9,7 @@ collections:
 policy:
   mode: manual
 persistence:
-  strategy: commit
+  strategy: pull-request
 forms:
   series:
     collection: books
