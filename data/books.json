@@ -4,6 +4,17 @@
     "title": "Engineering handbook",
     "chapters": [
       {
+        "id": "practice",
+        "title": "Practice",
+        "sections": [
+          {
+            "id": "first",
+            "title": "First exercise",
+            "body": "Try the example."
+          }
+        ]
+      },
+      {
         "id": "intro",
         "title": "Introduction",
         "sections": [
@@ -16,17 +27,6 @@
             "id": "reading",
             "title": "Reading guide",
             "body": "Read in order."
-          }
-        ]
-      },
-      {
-        "id": "practice",
-        "title": "Practice",
-        "sections": [
-          {
-            "id": "first",
-            "title": "First exercise",
-            "body": "Try the example."
           }
         ]
       }
